@@ -127,6 +127,19 @@
   }
 
   /* Netlify form submit helper -------------------------------------------- */
+  /* Busy state for submit buttons, built with DOM nodes (no HTML strings) */
+  function setBusy(b, busy) {
+    if (busy) {
+      b._nodes = Array.prototype.slice.call(b.childNodes);
+      var sp = document.createElement('span'); sp.className = 'spinner'; sp.setAttribute('aria-hidden', 'true');
+      b.replaceChildren(sp, document.createTextNode('Sending\u2026'));
+      b.disabled = true; b.setAttribute('aria-busy', 'true');
+    } else {
+      if (b._nodes) { b.replaceChildren.apply(b, b._nodes); b._nodes = null; }
+      b.disabled = false; b.removeAttribute('aria-busy');
+    }
+  }
+
   function submitNetlify(form) {
     var data = new FormData(form);
     return fetch('/', {
@@ -192,7 +205,6 @@
 
   /* Location suggestions --------------------------------------------------- */
   var LOCS = [['Phalaborwa','Limpopo'],['Polokwane','Limpopo'],['Tzaneen','Limpopo'],['Mokopane','Limpopo'],['Thabazimbi','Limpopo'],['Lephalale','Limpopo'],['Burgersfort','Limpopo'],['Steelpoort','Limpopo'],['Musina','Limpopo'],['Giyani','Limpopo'],['Hoedspruit','Limpopo'],['Gravelotte','Limpopo'],['Northam','Limpopo'],['Mbombela (Nelspruit)','Mpumalanga'],['eMalahleni (Witbank)','Mpumalanga'],['Middelburg','Mpumalanga'],['Secunda','Mpumalanga'],['Barberton','Mpumalanga'],['Lydenburg','Mpumalanga'],['Rustenburg','North West'],['Brits','North West'],['Klerksdorp','North West'],['Carletonville','Gauteng'],['Johannesburg','Gauteng'],['Pretoria','Gauteng'],['Welkom','Free State'],['Kathu','Northern Cape'],['Sishen','Northern Cape'],['Postmasburg','Northern Cape'],['Kimberley','Northern Cape'],['Richards Bay','KwaZulu-Natal']];
-  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function initSuggest(root) {
     var input = root.querySelector('input');
     var list = root.querySelector('.listbox');
@@ -211,12 +223,20 @@
       list.hidden = !show;
       input.setAttribute('aria-expanded', show ? 'true' : 'false');
       if (show && active >= 0) input.setAttribute('aria-activedescendant', 'loc-opt-' + active); else input.removeAttribute('aria-activedescendant');
-      if (!show) { list.innerHTML = ''; return; }
-      list.innerHTML = matches.map(function (m, i) {
+      if (!show) { list.replaceChildren(); return; }
+      list.replaceChildren.apply(list, matches.map(function (m, i) {
         var at = m.at >= 0 ? m.at : 0, len = m.at >= 0 ? m.q.length : 0;
-        var label = esc(m.name.slice(0, at)) + '<mark>' + esc(m.name.slice(at, at + len)) + '</mark>' + esc(m.name.slice(at + len));
-        return '<li class="option' + (i === active ? ' is-active' : '') + '" id="loc-opt-' + i + '" role="option" aria-selected="' + (i === active) + '" data-i="' + i + '"><span>' + label + '</span><span class="prov">' + esc(m.prov.toUpperCase()) + '</span></li>';
-      }).join('');
+        var li = document.createElement('li');
+        li.className = 'option' + (i === active ? ' is-active' : '');
+        li.id = 'loc-opt-' + i; li.setAttribute('role', 'option');
+        li.setAttribute('aria-selected', String(i === active)); li.dataset.i = String(i);
+        var label = document.createElement('span'), mark = document.createElement('mark');
+        mark.textContent = m.name.slice(at, at + len);
+        label.append(m.name.slice(0, at), mark, m.name.slice(at + len));
+        var prov = document.createElement('span'); prov.className = 'prov'; prov.textContent = m.prov.toUpperCase();
+        li.append(label, prov);
+        return li;
+      }));
     }
     function take(i) { var m = matches[i]; input.value = m.name + ', ' + m.prov; open = false; active = -1; matches = compute(); render(); }
     input.addEventListener('input', function () { matches = compute(); active = -1; open = true; render(); });
@@ -245,11 +265,10 @@
     if (suggest) initSuggest(suggest);
     var success = document.getElementById('enquiry-success');
     var btn = form.querySelector('button[type="submit"]');
-    var btnLabel = btn.innerHTML;
     var alertEl = form.querySelector('.form-alert');
     var rules = {
       name: function (v) { return v ? '' : 'Please enter your name.'; },
-      email: function (v) { return !v ? 'Please enter your email address.' : (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? '' : 'Please check your email address.'); },
+      email: function (v) { return !v ? 'Please enter your email address.' : (/^[^\s@]{1,64}@[^\s@]+\.[^\s@]{2,}$/.test(v) ? '' : 'Please check your email address.'); },
       details: function (v) { return v ? '' : 'Please tell us a little about the site.'; }
     };
     function setError(name, msg) {
@@ -271,8 +290,7 @@
         if (msg && !first) first = n;
       });
       if (first) { form.elements[first].focus(); return; }
-      btn.disabled = true; btn.setAttribute('aria-busy', 'true');
-      btn.innerHTML = '<span class="spinner" aria-hidden="true"></span>Sending…';
+      setBusy(btn, true);
       var name = form.elements.name.value.trim().split(/\s+/)[0];
       submitNetlify(form).then(function () {
         document.getElementById('success-name').textContent = name || 'there';
@@ -281,7 +299,7 @@
       }).catch(function () {
         alertEl.textContent = 'Sorry, your enquiry could not be sent. Please try again, or email thokozani7@gmail.com.';
       }).then(function () {
-        btn.disabled = false; btn.removeAttribute('aria-busy'); btn.innerHTML = btnLabel;
+        setBusy(btn, false);
       });
     });
     var again = document.getElementById('enquiry-again');
@@ -328,19 +346,19 @@
       e.preventDefault();
       var email = inviteForm.elements.email, consent = inviteForm.elements.consent, err = document.getElementById('err-invite');
       var v = email.value.trim(), msg = '';
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) msg = 'Please enter a valid email address.';
+      if (!/^[^\s@]{1,64}@[^\s@]+\.[^\s@]{2,}$/.test(v)) msg = 'Please enter a valid email address.';
       else if (!consent.checked) msg = 'Please tick the box so we may contact you.';
       err.textContent = msg; email.setAttribute('aria-invalid', msg && msg.indexOf('email') > -1 ? 'true' : 'false');
       if (msg) return;
-      var b = inviteForm.querySelector('button[type="submit"]'), label = b.innerHTML;
-      b.disabled = true; b.innerHTML = '<span class="spinner" aria-hidden="true"></span>Sending…';
+      var b = inviteForm.querySelector('button[type="submit"]');
+      setBusy(b, true);
       submitNetlify(inviteForm).then(function () {
         store.set('tg-invite', 'done');
         inviteForm.hidden = true; inviteDone.hidden = false;
         setTimeout(closeInvite, 4000);
       }).catch(function () {
         err.textContent = 'Sorry, that did not go through. Please try again.';
-      }).then(function () { b.disabled = false; b.innerHTML = label; });
+      }).then(function () { setBusy(b, false); });
     });
   }
 })();

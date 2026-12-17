@@ -10,11 +10,24 @@ contact/index.html    Contact + enquiry form
 privacy/index.html    Privacy Policy (POPIA)
 terms/index.html      Terms of Use
 404.html              Not-found page
-assets/css/site.css   All styles
+assets/css/base.css   Self-hosted fonts + layout helper classes (loads first)
+assets/css/site.css   All other styles
 assets/js/site.js     Menu, scroll reveals, parallax, forms, follow-up popup
+assets/fonts/         Self-hosted fonts (SIL Open Font Licence, licences included)
 assets/img/           Photos (JPG + WebP, desktop and mobile sizes)
+netlify/edge-functions/form-guard.js   Server-side checks + rate limit for form submissions
 netlify.toml          Netlify settings and security headers
+.well-known/security.txt  How to report a security problem
+SECURITY.md           Security report, monitoring and incident checklist
 ```
+
+## Security rules for editing
+
+- **No inline code.** The Content Security Policy blocks `style="..."`, `<script>...</script>`, `onclick=` and similar. Put styles in a CSS file (or a class in `base.css`) and scripts in `site.js`.
+- **No third-party scripts, fonts or embeds.** Anything loaded from another website is blocked. Adding one (analytics, chat widget, map embed) means deliberately changing the CSP in `netlify.toml`. Think twice.
+- **Don't use `innerHTML`.** Trusted Types blocks it. Build elements with `createElement` and `textContent`.
+- **Adding a form field** means adding it to `FORMS` in `netlify/edge-functions/form-guard.js` too, or submissions will be rejected.
+- See `SECURITY.md` for the full report.
 
 ## Deploy (GitHub → Netlify)
 
@@ -39,6 +52,10 @@ To get every submission sent to email:
 Submissions also appear under **Forms** in the Netlify dashboard. Spam is filtered by a hidden honeypot field.
 
 **Check after deploying:** send one test enquiry and one popup email, and confirm both arrive.
+
+## Pre-launch privacy
+
+`netlify.toml` sends `X-Robots-Tag: noindex, nofollow` so search engines don't list the site while it's private. **Delete that line on launch day.**
 
 ## Custom domain
 

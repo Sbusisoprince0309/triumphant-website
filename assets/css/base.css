@@ -1,0 +1,84 @@
+/* Base layer: loaded before site.css.
+   1) Self-hosted fonts (no third-party requests).
+   2) Layout helpers (u1, u2, ...) used in the HTML. Inline style="" attributes are not allowed
+      by the Content Security Policy, so add a class here instead of writing style="".
+      !important keeps the precedence they had as inline styles;
+      this file loads before site.css so site.css !important rules still win, as before. */
+@font-face { font-family: 'Cormorant Garamond'; font-style: normal; font-weight: 500; font-display: swap; src: url('/assets/fonts/cormorant-garamond-latin-ext-500-normal.woff2') format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: 'Cormorant Garamond'; font-style: normal; font-weight: 500; font-display: swap; src: url('/assets/fonts/cormorant-garamond-latin-500-normal.woff2') format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'Cormorant Garamond'; font-style: normal; font-weight: 600; font-display: swap; src: url('/assets/fonts/cormorant-garamond-latin-ext-600-normal.woff2') format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: 'Cormorant Garamond'; font-style: normal; font-weight: 600; font-display: swap; src: url('/assets/fonts/cormorant-garamond-latin-600-normal.woff2') format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'IBM Plex Sans'; font-style: normal; font-weight: 400; font-display: swap; src: url('/assets/fonts/ibm-plex-sans-latin-ext-400-normal.woff2') format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: 'IBM Plex Sans'; font-style: normal; font-weight: 400; font-display: swap; src: url('/assets/fonts/ibm-plex-sans-latin-400-normal.woff2') format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'IBM Plex Sans'; font-style: normal; font-weight: 500; font-display: swap; src: url('/assets/fonts/ibm-plex-sans-latin-ext-500-normal.woff2') format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: 'IBM Plex Sans'; font-style: normal; font-weight: 500; font-display: swap; src: url('/assets/fonts/ibm-plex-sans-latin-500-normal.woff2') format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'IBM Plex Sans'; font-style: normal; font-weight: 600; font-display: swap; src: url('/assets/fonts/ibm-plex-sans-latin-ext-600-normal.woff2') format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: 'IBM Plex Sans'; font-style: normal; font-weight: 600; font-display: swap; src: url('/assets/fonts/ibm-plex-sans-latin-600-normal.woff2') format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url('/assets/fonts/ibm-plex-mono-latin-ext-400-normal.woff2') format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url('/assets/fonts/ibm-plex-mono-latin-400-normal.woff2') format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 500; font-display: swap; src: url('/assets/fonts/ibm-plex-mono-latin-ext-500-normal.woff2') format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 500; font-display: swap; src: url('/assets/fonts/ibm-plex-mono-latin-500-normal.woff2') format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+.u1 { object-position: center 40% !important; }
+.u2 { row-gap: 28px !important; align-items: end !important; }
+.u3 { display: flex !important; flex-direction: column !important; gap: 28px !important; }
+.u4 { font-size: clamp(52px, 7.4vw, 108px) !important; line-height: .98 !important; }
+.u5 { display: flex !important; flex-direction: column !important; gap: 32px !important; padding-top: 8px !important; }
+.u6 { color: #FFFFFF !important; }
+.u7 { row-gap: 40px !important; }
+.u8 { padding-top: 14px !important; }
+.u9 { display: flex !important; flex-direction: column !important; gap: 16px !important; }
+.u10 { row-gap: 56px !important; align-items: center !important; }
+.u11 { margin: 0 !important; }
+.u12 { display: flex !important; flex-direction: column !important; gap: 24px !important; }
+.u13 { row-gap: 32px !important; }
+.u14 { padding-top: 18px !important; }
+.u15 { display: flex !important; flex-direction: column !important; border-bottom: 1px solid var(--line) !important; }
+.u16 { padding-top: 128px !important; padding-bottom: 96px !important; row-gap: 40px !important; align-items: end !important; }
+.u17 { font-size: clamp(44px, 5.6vw, 80px) !important; }
+.u18 { display: flex !important; flex-direction: column !important; gap: 18px !important; }
+.u19 { font-family: var(--serif) !important; font-size: 34px !important; color: #FFFFFF !important; text-decoration: none !important; }
+.u20 { color: #FFFFFF !important; align-self: flex-start !important; }
+.u21 { flex: 2 1 300px !important; }
+.u22 { font-family: var(--serif) !important; font-weight: 600 !important; font-size: 26px !important; letter-spacing: .06em !important; color: #FFFFFF !important; }
+.u23 { margin-top: 6px !important; max-width: 340px !important; }
+.u24 { flex: 1 1 140px !important; }
+.u25 { flex: 1 1 200px !important; font-style: normal !important; }
+.u26 { line-height: 1.6 !important; }
+.u27 { display: flex !important; flex-direction: column !important; gap: 14px !important; padding: 8px 24px 8px 0 !important; }
+.u28 { color: var(--ink) !important; }
+.u29 { object-position: center 45% !important; }
+.u30 { row-gap: 28px !important; }
+.u31 { padding-top: 128px !important; padding-bottom: 40px !important; row-gap: 32px !important; }
+.u32 { display: flex !important; flex-direction: column !important; gap: 16px !important; align-self: start !important; }
+.u33 { padding-top: 96px !important; padding-bottom: 40px !important; row-gap: 32px !important; }
+.u34 { height: 96px !important; }
+.u35 { padding-top: 104px !important; padding-bottom: 104px !important; row-gap: 32px !important; align-items: end !important; }
+.u36 { color: #FFFFFF !important; font-size: clamp(38px, 4.4vw, 60px) !important; }
+.u37 { display: flex !important; flex-wrap: wrap !important; gap: 16px 32px !important; align-items: center !important; }
+.u38 { font-size: 14px !important; }
+.u39 { object-position: center 70% !important; }
+.u40 { padding-top: 10px !important; }
+.u41 { font-size: clamp(28px, 3vw, 40px) !important; line-height: 1.22 !important; }
+.u42 { row-gap: 56px !important; }
+.u43 { font-size: 34px !important; line-height: 1.22 !important; }
+.u44 { display: flex !important; flex-direction: column !important; gap: 18px !important; padding-top: 96px !important; }
+.u45 { row-gap: 48px !important; }
+.u46 { display: flex !important; flex-direction: column !important; gap: 22px !important; }
+.u47 { width: 100% !important; max-width: 380px !important; height: auto !important; aspect-ratio: 4 / 5 !important; object-fit: cover !important; }
+.u48 { color: #FFFFFF !important; font-size: clamp(40px, 4.4vw, 60px) !important; line-height: 1.02 !important; }
+.u49 { font-size: 15px !important; color: #C8CDD4 !important; }
+.u50 { display: flex !important; flex-direction: column !important; gap: 28px !important; color: #C8CDD4 !important; font-size: 16px !important; padding-top: 36px !important; }
+.u51 { font-family: var(--serif) !important; font-size: 26px !important; line-height: 1.3 !important; color: var(--cream) !important; }
+.u52 { padding-top: 112px !important; padding-bottom: 136px !important; row-gap: 64px !important; }
+.u53 { display: flex !important; flex-direction: column !important; gap: 36px !important; }
+.u54 { font-size: 28px !important; }
+.u55 { font-style: normal !important; margin-top: 4px !important; }
+.u56 { align-self: flex-start !important; margin-top: 12px !important; }
+.u57 { font-size: 40px !important; }
+.u58 { min-width: 190px !important; }
+.u59 { max-width: 520px !important; }
+.u60 { row-gap: 24px !important; padding-top: 128px !important; padding-bottom: 80px !important; }
+.u61 { font-size: clamp(44px, 5.4vw, 76px) !important; }
+.u62 { font-size: 17px !important; }
+.u63 { color: var(--mist) !important; }
+.u64 { min-height: 60vh !important; }

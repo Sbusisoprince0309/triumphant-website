@@ -13,9 +13,9 @@
 <meta property="og:locale" content="en_ZA">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/base.css">
 <link rel="stylesheet" href="/assets/css/site.css">
 </head>
 <body>
@@ -48,17 +48,17 @@
 </header>
 <main id="main" class="page">
 <section class="hero hero-page" aria-labelledby="exp-title">
-  <div class="hero-media"><picture><source type="image/webp" srcset="/assets/img/hero-expertise-sm.webp 1000w, /assets/img/hero-expertise.webp 1932w" sizes="100vw"><img src="/assets/img/hero-expertise.jpg" srcset="/assets/img/hero-expertise-sm.jpg 1000w, /assets/img/hero-expertise.jpg 1932w" sizes="100vw" alt="Benched walls of a deep open pit under an overcast sky" width="1932" height="1016" class="" data-parallax style="object-position: center 45%" loading="eager" fetchpriority="high" decoding="async"></picture></div>
+  <div class="hero-media"><picture><source type="image/webp" srcset="/assets/img/hero-expertise-sm.webp 1000w, /assets/img/hero-expertise.webp 1932w" sizes="100vw"><img src="/assets/img/hero-expertise.jpg" srcset="/assets/img/hero-expertise-sm.jpg 1000w, /assets/img/hero-expertise.jpg 1932w" sizes="100vw" alt="Benched walls of a deep open pit under an overcast sky" width="1932" height="1016" class="u29" data-parallax loading="eager" fetchpriority="high" decoding="async"></picture></div>
   <div class="hero-shade" aria-hidden="true"></div>
-  <div class="hero-content wrap g" style="row-gap: 28px">
+  <div class="hero-content wrap g u30">
     <span class="label c-full">Expertise</span>
     <h1 class="display c-1-9" id="exp-title">Specialist services, scoped to the ground in front of you.</h1>
     <p class="lead-light c-1-6">Most engagements begin with a site visit. We agree what needs answering, carry out the fieldwork, and report back with findings and recommendations.</p>
   </div>
 </section>
 <section aria-labelledby="g1">
-  <div class="wrap g" style="padding-top: 128px; padding-bottom: 40px; row-gap: 32px">
-    <div class="c-1-4" style="display: flex; flex-direction: column; gap: 16px; align-self: start" data-reveal>
+  <div class="wrap g u31">
+    <div class="c-1-4 u32" data-reveal>
       <span class="label">I. Rock engineering</span>
       <h2 class="h2" id="g1">How the rock mass behaves, and how to keep it in place.</h2>
     </div>
@@ -72,8 +72,8 @@
   </div>
 </section>
 <section aria-labelledby="g2">
-  <div class="wrap g" style="padding-top: 96px; padding-bottom: 40px; row-gap: 32px">
-    <div class="c-1-4" style="display: flex; flex-direction: column; gap: 16px; align-self: start" data-reveal>
+  <div class="wrap g u33">
+    <div class="c-1-4 u32" data-reveal>
       <span class="label">II. Geotechnical engineering</span>
       <h2 class="h2" id="g2">Ground data at the start, when it costs least to act on.</h2>
     </div>
@@ -85,8 +85,8 @@
   </div>
 </section>
 <section aria-labelledby="g3">
-  <div class="wrap g" style="padding-top: 96px; padding-bottom: 40px; row-gap: 32px">
-    <div class="c-1-4" style="display: flex; flex-direction: column; gap: 16px; align-self: start" data-reveal>
+  <div class="wrap g u33">
+    <div class="c-1-4 u32" data-reveal>
       <span class="label">III. Stability &amp; risk</span>
       <h2 class="h2" id="g3">Clear answers on what could fail, and what to do first.</h2>
     </div>
@@ -96,13 +96,13 @@
     </div>
   </div>
 </section>
-<div style="height: 96px"></div>
+<div class="u34"></div>
 <section class="bg-charcoal" aria-labelledby="exp-cta">
-  <div class="wrap g" style="padding-top: 104px; padding-bottom: 104px; row-gap: 32px; align-items: end">
-    <h2 class="h2 c-1-7" id="exp-cta" style="color: #FFFFFF; font-size: clamp(38px, 4.4vw, 60px)" data-reveal>Not sure which service applies? Describe the problem.</h2>
-    <div class="c-9-4" style="display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center" data-reveal>
+  <div class="wrap g u35">
+    <h2 class="h2 c-1-7 u36" id="exp-cta" data-reveal>Not sure which service applies? Describe the problem.</h2>
+    <div class="c-9-4 u37" data-reveal>
       <a class="btn btn-light" href="/contact/" data-cta="enquiry">Speak to an engineer<span class="ar" aria-hidden="true">→</span></a>
-      <a class="nav-phone" href="tel:+27662985534" style="font-size: 14px">066 298 5534</a>
+      <a class="nav-phone u38" href="tel:+27662985534">066 298 5534</a>
     </div>
   </div>
 </section>
@@ -110,14 +110,14 @@
 <footer class="site-footer">
   <div class="wrap footer-inner">
     <div class="footer-top">
-      <div style="flex: 2 1 300px">
-        <span style="font-family: var(--serif); font-weight: 600; font-size: 26px; letter-spacing: .06em; color: #FFFFFF">TRIUMPHANT</span>
-        <p style="margin-top: 6px; max-width: 340px">Geotechnical and rock engineering for mining, civil engineering and infrastructure.</p>
+      <div class="u21">
+        <span class="u22">TRIUMPHANT</span>
+        <p class="u23">Geotechnical and rock engineering for mining, civil engineering and infrastructure.</p>
       </div>
-      <nav class="footer-nav" aria-label="Footer" style="flex: 1 1 140px">
+      <nav class="footer-nav u24" aria-label="Footer">
         <a href="/">Home</a><a href="/expertise/">Expertise</a><a href="/about/">About</a><a href="/contact/">Contact</a>
       </nav>
-      <address style="flex: 1 1 200px; font-style: normal">
+      <address class="u25">
         11 Weaver Street<br>Phalaborwa 1389, Limpopo<br>
         <a href="tel:+27662985534">066 298 5534</a><br>
         <a href="mailto:thokozani7@gmail.com">thokozani7@gmail.com</a>
@@ -137,8 +137,8 @@
       <p class="hp"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
       <span class="label">Stay in touch</span>
       <h2 id="invite-title">Have a site that needs a second look?</h2>
-      <p class="body-muted" style="line-height: 1.6">Leave your email and one of our engineers will follow up to talk through your ground conditions.</p>
-      <label class="field">Email<input class="input" type="email" name="email" required autocomplete="email" aria-describedby="err-invite"></label>
+      <p class="body-muted u26">Leave your email and one of our engineers will follow up to talk through your ground conditions.</p>
+      <label class="field">Email<input class="input" type="email" name="email" required maxlength="254" autocomplete="email" aria-describedby="err-invite"></label>
       <label class="consent"><input type="checkbox" name="consent" value="yes" required>I agree that Triumphant Geotechnical and Engineering may contact me by email. My details won't be shared. <a href="/privacy/">Privacy Policy</a></label>
       <span class="field-error" id="err-invite" role="alert"></span>
       <div class="invite-actions">
@@ -146,10 +146,10 @@
         <button class="invite-later" type="button" data-invite-close>Not now</button>
       </div>
     </form>
-    <div id="invite-done" role="status" hidden style="display: flex; flex-direction: column; gap: 14px; padding: 8px 24px 8px 0">
+    <div class="u27" id="invite-done" role="status" hidden>
       <span class="label">Thank you</span>
       <h2>An engineer will be in touch.</h2>
-      <p class="body-muted">For anything urgent, call <a href="tel:+27662985534" style="color: var(--ink)">066 298 5534</a>.</p>
+      <p class="body-muted">For anything urgent, call <a class="u28" href="tel:+27662985534">066 298 5534</a>.</p>
     </div>
   </section>
 </div>

@@ -13,9 +13,9 @@
 <meta property="og:locale" content="en_ZA">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/base.css">
 <link rel="stylesheet" href="/assets/css/site.css">
 </head>
 <body data-no-invite>
@@ -48,31 +48,31 @@
 </header>
 <main id="main" class="page">
 <section class="hero hero-plain" aria-labelledby="contact-title">
-  <div class="hero-content wrap g" style="row-gap: 28px">
+  <div class="hero-content wrap g u30">
     <span class="label c-full">Contact</span>
     <h1 class="display c-1-9" id="contact-title">Let's engineer a stronger foundation.</h1>
-    <div class="c-full"><a class="tl" href="#enquiry" data-scroll-to="enquiry" style="color: #FFFFFF">Start an enquiry<span class="ar ar-down" aria-hidden="true">↓</span></a></div>
+    <div class="c-full"><a class="tl u6" href="#enquiry" data-scroll-to="enquiry">Start an enquiry<span class="ar ar-down" aria-hidden="true">↓</span></a></div>
   </div>
 </section>
 
 <section aria-label="Contact details and enquiry form">
-  <div class="wrap g" style="padding-top: 112px; padding-bottom: 136px; row-gap: 64px">
-    <div class="c-1-4" style="display: flex; flex-direction: column; gap: 36px" data-reveal>
+  <div class="wrap g u52">
+    <div class="c-1-4 u53" data-reveal>
       <div class="contact-item"><span class="label">Telephone</span><a class="contact-big" href="tel:+27662985534">066 298 5534</a></div>
-      <div class="contact-item"><span class="label">Email</span><a class="contact-big" href="mailto:thokozani7@gmail.com" style="font-size: 28px">thokozani7@gmail.com</a></div>
-      <div class="contact-item"><span class="label">Office</span><address style="font-style: normal; margin-top: 4px">11 Weaver Street<br>Phalaborwa 1389<br>Limpopo, South Africa</address>
-        <a class="tl tl-dark" href="https://www.google.com/maps/search/?api=1&amp;query=11+Weaver+Street+Phalaborwa" target="_blank" rel="noopener" style="align-self: flex-start; margin-top: 12px">View on Google Maps<span class="ar" aria-hidden="true">↗</span></a></div>
+      <div class="contact-item"><span class="label">Email</span><a class="contact-big u54" href="mailto:thokozani7@gmail.com">thokozani7@gmail.com</a></div>
+      <div class="contact-item"><span class="label">Office</span><address class="u55">11 Weaver Street<br>Phalaborwa 1389<br>Limpopo, South Africa</address>
+        <a class="tl tl-dark u56" href="https://www.google.com/maps/search/?api=1&amp;query=11+Weaver+Street+Phalaborwa" target="_blank" rel="noopener">View on Google Maps<span class="ar" aria-hidden="true">↗</span></a></div>
     </div>
 
     <div class="c-6-7 enquiry" id="enquiry" data-reveal>
       <form class="form" id="enquiry-form" name="enquiry" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
         <input type="hidden" name="form-name" value="enquiry">
         <p class="hp"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
-        <h2 class="h2 full" style="font-size: 40px">Project enquiry</h2>
-        <label class="field">Full name<input class="input" name="name" type="text" required autocomplete="name" aria-describedby="err-name"><span class="field-error" id="err-name" role="alert"></span></label>
-        <label class="field">Company<input class="input" name="company" type="text" autocomplete="organization"></label>
-        <label class="field">Email<input class="input" name="email" type="email" required autocomplete="email" aria-describedby="err-email"><span class="field-error" id="err-email" role="alert"></span></label>
-        <label class="field">Phone<input class="input" name="phone" type="tel" autocomplete="tel"></label>
+        <h2 class="h2 full u57">Project enquiry</h2>
+        <label class="field">Full name<input class="input" name="name" type="text" required maxlength="100" autocomplete="name" aria-describedby="err-name"><span class="field-error" id="err-name" role="alert"></span></label>
+        <label class="field">Company<input class="input" name="company" type="text" maxlength="120" autocomplete="organization"></label>
+        <label class="field">Email<input class="input" name="email" type="email" required maxlength="254" autocomplete="email" aria-describedby="err-email"><span class="field-error" id="err-email" role="alert"></span></label>
+        <label class="field">Phone<input class="input" name="phone" type="tel" maxlength="30" autocomplete="tel"></label>
         <div class="field" data-select>
           <span id="svc-label">Service</span>
           <button type="button" class="input select-trigger" role="combobox" aria-haspopup="listbox" aria-controls="svc-list" aria-labelledby="svc-label svc-value" aria-expanded="false" data-empty="true">
@@ -91,20 +91,20 @@
         </div>
         <div class="field" data-suggest>
           <label for="loc-input">Site location</label>
-          <input class="input" id="loc-input" name="site" type="text" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="loc-list" aria-expanded="false">
+          <input class="input" id="loc-input" name="site" type="text" maxlength="120" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="loc-list" aria-expanded="false">
           <ul class="listbox" id="loc-list" role="listbox" aria-label="Suggested locations" hidden></ul>
         </div>
-        <label class="field full">Tell us about the site and the problem<textarea class="input" name="details" rows="4" required aria-describedby="err-details"></textarea><span class="field-error" id="err-details" role="alert"></span></label>
+        <label class="field full">Tell us about the site and the problem<textarea class="input" name="details" rows="4" required maxlength="4000" aria-describedby="err-details"></textarea><span class="field-error" id="err-details" role="alert"></span></label>
         <div class="form-foot full">
           <span class="form-note">Name, email and details are required. See our <a href="/privacy/">Privacy Policy</a>.</span>
-          <button class="btn btn-dark" type="submit" style="min-width: 190px">Send enquiry<span class="ar" aria-hidden="true">→</span></button>
+          <button class="btn btn-dark u58" type="submit">Send enquiry<span class="ar" aria-hidden="true">→</span></button>
           <span class="form-alert full" role="alert"></span>
         </div>
       </form>
       <div class="success" id="enquiry-success" role="status" hidden>
         <span class="label">Enquiry received</span>
         <h2 tabindex="-1">Thank you, <span id="success-name">there</span>.</h2>
-        <p class="body-muted" style="max-width: 520px">An engineer will contact you about your enquiry. For anything urgent, please call 066 298 5534.</p>
+        <p class="body-muted u59">An engineer will contact you about your enquiry. For anything urgent, please call 066 298 5534.</p>
         <button class="link-btn" type="button" id="enquiry-again">Send another enquiry</button>
       </div>
     </div>
@@ -114,14 +114,14 @@
 <footer class="site-footer">
   <div class="wrap footer-inner">
     <div class="footer-top">
-      <div style="flex: 2 1 300px">
-        <span style="font-family: var(--serif); font-weight: 600; font-size: 26px; letter-spacing: .06em; color: #FFFFFF">TRIUMPHANT</span>
-        <p style="margin-top: 6px; max-width: 340px">Geotechnical and rock engineering for mining, civil engineering and infrastructure.</p>
+      <div class="u21">
+        <span class="u22">TRIUMPHANT</span>
+        <p class="u23">Geotechnical and rock engineering for mining, civil engineering and infrastructure.</p>
       </div>
-      <nav class="footer-nav" aria-label="Footer" style="flex: 1 1 140px">
+      <nav class="footer-nav u24" aria-label="Footer">
         <a href="/">Home</a><a href="/expertise/">Expertise</a><a href="/about/">About</a><a href="/contact/">Contact</a>
       </nav>
-      <address style="flex: 1 1 200px; font-style: normal">
+      <address class="u25">
         11 Weaver Street<br>Phalaborwa 1389, Limpopo<br>
         <a href="tel:+27662985534">066 298 5534</a><br>
         <a href="mailto:thokozani7@gmail.com">thokozani7@gmail.com</a>
@@ -141,8 +141,8 @@
       <p class="hp"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
       <span class="label">Stay in touch</span>
       <h2 id="invite-title">Have a site that needs a second look?</h2>
-      <p class="body-muted" style="line-height: 1.6">Leave your email and one of our engineers will follow up to talk through your ground conditions.</p>
-      <label class="field">Email<input class="input" type="email" name="email" required autocomplete="email" aria-describedby="err-invite"></label>
+      <p class="body-muted u26">Leave your email and one of our engineers will follow up to talk through your ground conditions.</p>
+      <label class="field">Email<input class="input" type="email" name="email" required maxlength="254" autocomplete="email" aria-describedby="err-invite"></label>
       <label class="consent"><input type="checkbox" name="consent" value="yes" required>I agree that Triumphant Geotechnical and Engineering may contact me by email. My details won't be shared. <a href="/privacy/">Privacy Policy</a></label>
       <span class="field-error" id="err-invite" role="alert"></span>
       <div class="invite-actions">
@@ -150,10 +150,10 @@
         <button class="invite-later" type="button" data-invite-close>Not now</button>
       </div>
     </form>
-    <div id="invite-done" role="status" hidden style="display: flex; flex-direction: column; gap: 14px; padding: 8px 24px 8px 0">
+    <div class="u27" id="invite-done" role="status" hidden>
       <span class="label">Thank you</span>
       <h2>An engineer will be in touch.</h2>
-      <p class="body-muted">For anything urgent, call <a href="tel:+27662985534" style="color: var(--ink)">066 298 5534</a>.</p>
+      <p class="body-muted">For anything urgent, call <a class="u28" href="tel:+27662985534">066 298 5534</a>.</p>
     </div>
   </section>
 </div>
